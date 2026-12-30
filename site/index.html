@@ -1,313 +1,449 @@
 <!doctype html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f8f8f6">
-  <!-- Job finder and resume audit improvements -->
-  <meta name="description" content="Compare your resume with a job description, find keyword gaps, and create a tailored resume draft.">
-  <title>Resume Match — Thoughtful tools for your next application</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=20261225-redesign">
-  <script src="./config.js"></script>
-  <script src="./app.js" defer></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f8f8f6">
+    <!-- Job finder and resume audit improvements -->
+    <meta name="description"
+        content="Compare your resume with a job description, find keyword gaps, and create a tailored resume draft.">
+    <title>Resume Match — Thoughtful tools for your next application</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="./styles.css?v=20261225-redesign">
+    <script src="./config.js"></script>
+    <script src="./app.js" defer></script>
 </head>
+
 <body>
-  <header class="topbar"><div class="topbar-inner">
-    <a class="brand" href="./" aria-label="Resume Match home">
-      <span class="brand-mark">R</span>
-      <span>resume<span class="brand-light">match</span></span>
-    </a>
-    <nav class="top-nav" aria-label="Main navigation"><a href="#job-finder">Find a job</a><a href="#resume-workspace">Resume review</a></nav>
-    <span class="topbar-note"><span class="status-dot"></span> Your document stays private</span>
-  </div></header>
-
-  <main class="page-shell">
-    <section class="hero">
-      <div class="hero-copy-column">
-        <div class="eyebrow"><span class="eyebrow-line"></span> MAKE YOUR NEXT APPLICATION COUNT</div>
-        <h1>Good work deserves<br><em>to be noticed.</em></h1>
-        <p class="hero-copy">A practical way to tailor your CV to a real opportunity. Understand what the employer is asking for, see where your experience fits, and make thoughtful improvements.</p>
-        <a class="hero-link" href="#resume-workspace">Review my CV <span aria-hidden="true">↗</span></a>
-        <div class="hero-proof"><span class="proof-avatars">R&nbsp; M&nbsp; J</span><span>Built for real people and real applications</span></div>
-      </div>
-      <div class="hero-visual" aria-label="Illustration of a resume with highlighted experience and skills">
-        <div class="paper-shadow"></div><div class="resume-paper">
-          <div class="paper-top"><span class="paper-monogram">A</span><span class="paper-status">YOUR CV</span></div>
-          <div class="paper-name">Alex Morgan</div><div class="paper-role">Software developer</div>
-          <div class="paper-rule"></div><div class="paper-label">EXPERIENCE</div>
-          <div class="paper-line long"></div><div class="paper-line medium"></div><div class="paper-line short"></div>
-          <div class="paper-label paper-gap">SKILLS</div><div class="paper-tags"><i>React</i><i>Node.js</i><i>SQL</i></div>
-          <div class="paper-highlight"><span>ROLE MATCH</span><strong>Clearer, stronger evidence</strong><small>Bring relevant experience forward</small></div>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a class="brand" href="./" aria-label="Resume Match home">
+                <span class="brand-mark">R</span>
+                <span>resume<span class="brand-light">match</span></span>
+            </a>
+            <nav class="top-nav" aria-label="Main navigation"><a href="#job-finder">Find a job</a><a
+                    href="#resume-workspace">Resume review</a></nav>
+            <span class="topbar-note"><span class="status-dot"></span> Your document stays private</span>
         </div>
-        <div class="floating-note"><span class="note-check">✓</span><span><b>Experience found</b><small>Relevant skills identified</small></span></div>
-      </div>
-    </section>
+    </header>
 
-    <section class="job-finder" id="job-finder" aria-label="Find live employer jobs">
-      <div class="job-finder-header">
-        <div>
-          <span class="step-label">OPTIONAL · LIVE EMPLOYER LISTINGS</span>
-          <h2>Start with the opportunity.</h2>
-          <p>Search public employer listings, then use a job description to review how your experience lines up.</p>
-        </div>
-        <span class="job-live-indicator"><span class="status-dot"></span> Employer sources</span>
-      </div>
-
-      <div class="job-search-form">
-        <div class="job-search-field job-keyword-field">
-          <label for="job-query">What kind of work are you looking for?</label>
-          <input id="job-query" type="text" value="" maxlength="120" placeholder="Try: cybersecurity, receptionist, junior developer, sales…">
-        </div>
-        <div class="job-search-field">
-          <label for="job-location">Where?</label>
-          <input id="job-location" type="text" value="Dubai, UAE" maxlength="100" placeholder="Dubai, UAE, London, Remote…">
-        </div>
-        <button class="primary-button job-search-button" id="search-jobs" type="button">
-          <span>Search jobs</span>
-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.7"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
-        </button>
-      </div>
-      <div class="job-quick-searches" aria-label="Popular job categories">
-        <span>Explore:</span>
-        <button type="button" data-job-query="Software Engineer">Technology</button>
-        <button type="button" data-job-query="Cybersecurity">Cybersecurity</button>
-        <button type="button" data-job-query="Customer Service">Customer service</button>
-        <button type="button" data-job-query="Hospitality">Hospitality</button>
-        <button type="button" data-job-query="Administrative Assistant">Administration</button>
-        <button type="button" data-job-query="Sales">Sales</button>
-        <button type="button" data-job-query="Retail">Retail</button>
-        <button type="button" data-job-query="Logistics">Logistics</button>
-        <button type="button" data-job-query="Healthcare">Healthcare</button>
-        <button type="button" data-job-query="Education">Education</button>
-        <button type="button" data-job-query="">All roles</button>
-      </div>
-      <details class="job-filter-panel">
-        <summary>More filters <span>Refine your search</span></summary>
-        <div class="job-filter-grid">
-          <div class="job-search-field">
-            <label for="job-work-mode">Work arrangement</label>
-            <select id="job-work-mode"><option value="any">Any arrangement</option><option value="onsite">On-site</option><option value="hybrid">Hybrid</option><option value="remote">Remote</option></select>
-          </div>
-          <div class="job-search-field">
-            <label for="job-employment-type">Employment type</label>
-            <select id="job-employment-type"><option value="any">Any type</option><option value="full-time">Full-time</option><option value="part-time">Part-time</option><option value="contract">Contract / freelance</option><option value="internship">Internship / graduate</option><option value="volunteer">Volunteer</option></select>
-          </div>
-          <div class="job-search-field">
-            <label for="job-seniority">Experience level</label>
-            <select id="job-seniority"><option value="any">Any experience</option><option value="entry">Entry-level / junior</option><option value="mid">Mid-level</option><option value="senior">Senior / leadership</option></select>
-          </div>
-          <div class="job-search-field">
-            <label for="job-date-posted">Date posted</label>
-            <select id="job-date-posted"><option value="any">Any time</option><option value="1">Past 24 hours</option><option value="7">Past 7 days</option><option value="30">Past 30 days</option></select>
-          </div>
-          <div class="job-search-field">
-            <label for="job-sort">Sort results</label>
-            <select id="job-sort"><option value="relevance">Most relevant</option><option value="recent">Most recent</option><option value="oldest">Oldest first</option><option value="company">Company name</option></select>
-          </div>
-        </div>
-      </details>
-
-      <div class="job-results" id="job-results" hidden>
-        <div class="job-results-heading">
-          <strong id="job-results-count">0 vacancies</strong>
-          <span id="job-results-source"></span>
-        </div>
-        <div class="job-list" id="job-list"></div>
-        <div class="job-pagination" id="job-pagination" hidden><span id="job-page-label"></span><div><button type="button" id="job-prev-page" disabled>Previous</button><button type="button" id="job-next-page" disabled>Next</button></div></div>
-        <p class="job-attribution" id="job-attribution">Listings link back to their original job board. Always confirm eligibility and details before applying.</p>
-      </div>
-      <p class="job-source-note">Search across employer career pages and remote-job boards. Listings vary by source and location; always confirm availability and eligibility on the original posting.</p>
-    </section>
-
-    <section class="workspace" id="resume-workspace" aria-label="Resume analysis form">
-      <div class="form-panel">
-        <div class="section-heading">
-          <div>
-            <span class="step-label">STEP 01</span>
-            <h2>Your experience</h2>
-          </div>
-          <span class="format-note">PDF, DOCX or DOC · 8 MB max</span>
-        </div>
-
-        <label class="upload-zone" id="drop-zone" for="resume-file">
-          <input id="resume-file" type="file" accept=".pdf,.docx,.doc,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
-          <span class="upload-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M5 15.5v3A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5v-3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </span>
-          <span class="upload-title" id="upload-title">Drop your resume here</span>
-          <span class="upload-subtitle" id="upload-subtitle">or <span>browse files</span> from your device</span>
-          <span class="file-pill" id="file-pill" hidden></span>
-        </label>
-
-        <div class="field-group">
-          <label for="job-title">Target job title <span class="optional">OPTIONAL</span></label>
-          <input id="job-title" type="text" maxlength="100" placeholder="e.g. Junior Full Stack Developer">
-        </div>
-
-        <div class="field-group">
-          <div class="label-row">
-            <label for="job-description">Job description</label>
-            <span class="character-count" id="character-count">0 / 30,000</span>
-          </div>
-          <textarea id="job-description" rows="9" maxlength="30000" placeholder="Paste the job description here. Include responsibilities, required skills, qualifications, and experience..."></textarea>
-        </div>
-
-        <button class="primary-button" id="analyze-button" type="button">
-          <span>Review my match</span>
-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-
-        <p class="privacy-note">
-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 5 6v5c0 4.4 2.8 8.1 7 10 4.2-1.9 7-5.6 7-10V6l-7-3Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          Your resume is processed in memory for this request and is not saved by this app.
-        </p>
-      </div>
-
-      <aside class="side-panel">
-        <span class="side-kicker">A CLEARER PICTURE</span>
-        <div class="side-feature">
-          <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M4 19V5m0 14h16M8 15l3-4 3 2 5-7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-          <div><h3>Match estimate</h3><p>A keyword coverage estimate. No third-party ATS score is claimed or guaranteed.</p></div>
-        </div>
-        <div class="side-feature">
-          <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M5 5h14M5 10h14M5 15h8M5 20h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="m16 17 2 2 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-          <div><h3>Keyword gaps</h3><p>See matching skills and terms missing from your current resume.</p></div>
-        </div>
-        <div class="side-feature">
-          <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M7 3h7l5 5v13H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M14 3v5h5M9 13h7M9 17h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
-          <div><h3>Suggested CV edits</h3><p>Get copy-ready summary, skills, experience and project text to add to your own CV.</p></div>
-        </div>
-        <div class="side-divider"></div>
-        <div class="side-tip">
-          <span class="tip-label">A QUICK REMINDER</span>
-          <p>Only include a keyword when your resume supports it. No tool can honestly guarantee a 100% score across every ATS.</p>
-        </div>
-      </aside>
-    </section>
-
-    <section class="results" id="results" hidden aria-live="polite">
-      <div class="results-header">
-        <div>
-          <span class="step-label">YOUR ANALYSIS</span>
-          <h2>Here’s how your resume lines up.</h2>
-        </div>
-        <button class="text-button" id="start-over" type="button">Start over</button>
-      </div>
-
-      <div class="score-card">
-        <div class="score-ring" id="score-ring">
-          <div class="score-inner">
-            <strong id="score-value">—</strong>
-            <span>match</span>
-          </div>
-        </div>
-        <div class="score-copy">
-          <span class="side-kicker">KEYWORD ALIGNMENT</span>
-          <h3 id="score-heading">Analysis complete</h3>
-          <p id="score-description"></p>
-          <span class="score-caveat">Keyword coverage is a guide, not an ATS vendor score or a hiring guarantee.</span>
-        </div>
-      </div>
-
-      <article class="result-card audit-card">
-        <div class="card-heading">
-          <h3>Resume readability checks</h3>
-          <span class="subtle-label">DOCUMENT QUALITY</span>
-        </div>
-        <p class="card-description">Checks whether your resume is extractable and clearly structured. These are practical parsing checks, not a score from an employer's ATS.</p>
-        <ul class="audit-list" id="audit-list"></ul>
-      </article>
-
-      <div class="result-grid">
-        <article class="result-card">
-          <div class="card-heading"><h3>Skills in your resume</h3><span class="count-badge positive" id="resume-skill-count">0</span></div>
-          <p class="card-description">Recognised technologies and competencies extracted from your CV, regardless of the job description.</p>
-          <div class="tag-list" id="resume-skill-list"></div>
-        </article>
-        <article class="result-card">
-          <div class="card-heading"><h3>Matched job terms</h3><span class="count-badge positive" id="matched-count">0</span></div>
-          <p class="card-description">Recognised terms that appear in both the job title or description and your resume.</p>
-          <div class="tag-list" id="matched-list"></div>
-        </article>
-        <article class="result-card">
-          <div class="card-heading"><h3>Gaps to review</h3><span class="count-badge caution" id="missing-count">0</span></div>
-          <p class="card-description">Recognised job terms not located in your CV. These are suggestions to review, not proof that you lack the skill.</p>
-          <div class="tag-list" id="missing-list"></div>
-        </article>
-      </div>
-
-      <article class="result-card full-card">
-        <div class="card-heading"><h3>Evidence extracted from your resume</h3><span class="subtle-label">SOURCE TEXT</span></div>
-        <p class="card-description">Existing achievement and experience bullets selected from your CV. They remain useful even when the job description uses different wording.</p>
-        <ul class="evidence-list" id="evidence-list"></ul>
-      </article>
-
-      <article class="draft-card suggestions-card">
-        <div class="draft-heading">
-          <div>
-            <span class="step-label">YOUR MANUAL CV UPDATE</span>
-            <h3>Suggested changes for this role</h3>
-            <p class="suggestions-intro">Copy the text you want to use and add it to the matching section of your existing CV. These suggestions use information found in your uploaded resume.</p>
-          </div>
-        </div>
-
-        <section class="suggestion-section">
-          <div class="suggestion-section-heading">
-            <div><span class="suggestion-number">01</span><h4>Professional summary</h4></div>
-            <button class="text-button copy-suggestion" data-copy-target="summary-draft" type="button">Copy text</button>
-          </div>
-          <textarea id="summary-draft" rows="4" aria-label="Editable suggested professional summary"></textarea>
-          <p class="suggestion-hint">Place this near the top of your CV. Check that every statement accurately describes you.</p>
+    <main class="page-shell">
+        <section class="hero">
+            <div class="hero-copy-column">
+                <div class="eyebrow"><span class="eyebrow-line"></span> MAKE YOUR NEXT APPLICATION COUNT</div>
+                <h1>Good work deserves<br><em>to be noticed.</em></h1>
+                <p class="hero-copy">A practical way to tailor your CV to a real opportunity. Understand what the
+                    employer is asking for, see where your experience fits, and make thoughtful improvements.</p>
+                <a class="hero-link" href="#resume-workspace">Review my CV <span aria-hidden="true">↗</span></a>
+                <div class="hero-proof"><span class="proof-avatars">R&nbsp; M&nbsp; J</span><span>Built for real people
+                        and real applications</span></div>
+            </div>
+            <div class="hero-visual" aria-label="Illustration of a resume with highlighted experience and skills">
+                <div class="paper-shadow"></div>
+                <div class="resume-paper">
+                    <div class="paper-top"><span class="paper-monogram">A</span><span class="paper-status">YOUR
+                            CV</span></div>
+                    <div class="paper-name">Alex Morgan</div>
+                    <div class="paper-role">Software developer</div>
+                    <div class="paper-rule"></div>
+                    <div class="paper-label">EXPERIENCE</div>
+                    <div class="paper-line long"></div>
+                    <div class="paper-line medium"></div>
+                    <div class="paper-line short"></div>
+                    <div class="paper-label paper-gap">SKILLS</div>
+                    <div class="paper-tags"><i>React</i><i>Node.js</i><i>SQL</i></div>
+                    <div class="paper-highlight"><span>ROLE MATCH</span><strong>Clearer, stronger
+                            evidence</strong><small>Bring relevant experience forward</small></div>
+                </div>
+                <div class="floating-note"><span class="note-check">✓</span><span><b>Experience found</b><small>Relevant
+                            skills identified</small></span></div>
+            </div>
         </section>
 
-        <section class="suggestion-section">
-          <div class="suggestion-section-heading">
-            <div><span class="suggestion-number">02</span><h4>Skills to highlight</h4></div>
-            <button class="text-button copy-suggestion" data-copy-target="skills-draft" type="button">Copy text</button>
-          </div>
-          <textarea id="skills-draft" rows="3" aria-label="Skills already documented in the resume"></textarea>
-          <p class="suggestion-hint">These are skills already detected in your resume. Keep only those that are relevant to this vacancy and that you can confidently discuss.</p>
+        <section class="job-finder" id="job-finder" aria-label="Find live employer jobs">
+            <div class="job-finder-header">
+                <div>
+                    <span class="step-label">OPTIONAL · LIVE EMPLOYER LISTINGS</span>
+                    <h2>Start with the opportunity.</h2>
+                    <p>Search public employer listings, then use a job description to review how your experience lines
+                        up.</p>
+                </div>
+                <span class="job-live-indicator"><span class="status-dot"></span> Employer sources</span>
+            </div>
+
+            <div class="job-search-form">
+                <div class="job-search-field job-keyword-field">
+                    <label for="job-query">What kind of work are you looking for?</label>
+                    <input id="job-query" type="text" value="" maxlength="120"
+                        placeholder="Try: cybersecurity, receptionist, junior developer, sales…">
+                </div>
+                <div class="job-search-field">
+                    <label for="job-location">Where?</label>
+                    <input id="job-location" type="text" value="Dubai, UAE" maxlength="100"
+                        placeholder="Dubai, UAE, London, Remote…">
+                </div>
+                <button class="primary-button job-search-button" id="search-jobs" type="button">
+                    <span>Search jobs</span>
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.7" />
+                        <path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+                    </svg>
+                </button>
+            </div>
+            <div class="job-quick-searches" aria-label="Popular job categories">
+                <span>Explore:</span>
+                <button type="button" data-job-query="Software Engineer">Technology</button>
+                <button type="button" data-job-query="Cybersecurity">Cybersecurity</button>
+                <button type="button" data-job-query="Customer Service">Customer service</button>
+                <button type="button" data-job-query="Hospitality">Hospitality</button>
+                <button type="button" data-job-query="Administrative Assistant">Administration</button>
+                <button type="button" data-job-query="Sales">Sales</button>
+                <button type="button" data-job-query="Retail">Retail</button>
+                <button type="button" data-job-query="Logistics">Logistics</button>
+                <button type="button" data-job-query="Healthcare">Healthcare</button>
+                <button type="button" data-job-query="Education">Education</button>
+                <button type="button" data-job-query="">All roles</button>
+            </div>
+            <details class="job-filter-panel">
+                <summary>More filters <span>Refine your search</span></summary>
+                <div class="job-filter-grid">
+                    <div class="job-search-field">
+                        <label for="job-work-mode">Work arrangement</label>
+                        <select id="job-work-mode">
+                            <option value="any">Any arrangement</option>
+                            <option value="onsite">On-site</option>
+                            <option value="hybrid">Hybrid</option>
+                            <option value="remote">Remote</option>
+                        </select>
+                    </div>
+                    <div class="job-search-field">
+                        <label for="job-employment-type">Employment type</label>
+                        <select id="job-employment-type">
+                            <option value="any">Any type</option>
+                            <option value="full-time">Full-time</option>
+                            <option value="part-time">Part-time</option>
+                            <option value="contract">Contract / freelance</option>
+                            <option value="internship">Internship / graduate</option>
+                            <option value="volunteer">Volunteer</option>
+                        </select>
+                    </div>
+                    <div class="job-search-field">
+                        <label for="job-seniority">Experience level</label>
+                        <select id="job-seniority">
+                            <option value="any">Any experience</option>
+                            <option value="entry">Entry-level / junior</option>
+                            <option value="mid">Mid-level</option>
+                            <option value="senior">Senior / leadership</option>
+                        </select>
+                    </div>
+                    <div class="job-search-field">
+                        <label for="job-date-posted">Date posted</label>
+                        <select id="job-date-posted">
+                            <option value="any">Any time</option>
+                            <option value="1">Past 24 hours</option>
+                            <option value="7">Past 7 days</option>
+                            <option value="30">Past 30 days</option>
+                        </select>
+                    </div>
+                    <div class="job-search-field">
+                        <label for="job-sort">Sort results</label>
+                        <select id="job-sort">
+                            <option value="relevance">Most relevant</option>
+                            <option value="recent">Most recent</option>
+                            <option value="oldest">Oldest first</option>
+                            <option value="company">Company name</option>
+                        </select>
+                    </div>
+                </div>
+            </details>
+
+            <div class="job-results" id="job-results" hidden>
+                <div class="job-results-heading">
+                    <strong id="job-results-count">0 vacancies</strong>
+                    <span id="job-results-source"></span>
+                </div>
+                <div class="job-list" id="job-list"></div>
+                <div class="job-pagination" id="job-pagination" hidden><span id="job-page-label"></span>
+                    <div><button type="button" id="job-prev-page" disabled>Previous</button><button type="button"
+                            id="job-next-page" disabled>Next</button></div>
+                </div>
+                <p class="job-attribution" id="job-attribution">Listings link back to their original job board. Always
+                    confirm eligibility and details before applying.</p>
+            </div>
+            <p class="job-source-note">Search across employer career pages and remote-job boards. Listings vary by
+                source and location; always confirm availability and eligibility on the original posting.</p>
         </section>
 
-        <section class="suggestion-section">
-          <div class="suggestion-section-heading">
-            <div><span class="suggestion-number">03</span><h4>Experience bullets to prioritise</h4></div>
-            <button class="text-button copy-suggestion" data-copy-target="experience-draft" type="button">Copy text</button>
-          </div>
-          <textarea id="experience-draft" rows="5" aria-label="Relevant experience bullets extracted from the resume"></textarea>
-          <p class="suggestion-hint">These are based on existing experience statements. Move the most relevant ones higher in your work-experience section; don't change the facts or metrics.</p>
+        <section class="workspace" id="resume-workspace" aria-label="Resume analysis form">
+            <div class="form-panel">
+                <div class="section-heading">
+                    <div>
+                        <span class="step-label">STEP 01</span>
+                        <h2>Your experience</h2>
+                    </div>
+                    <span class="format-note">PDF, DOCX or DOC · 8 MB max</span>
+                </div>
+
+                <label class="upload-zone" id="drop-zone" for="resume-file">
+                    <input id="resume-file" type="file"
+                        accept=".pdf,.docx,.doc,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+                    <span class="upload-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <path
+                                d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M5 15.5v3A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5v-3"
+                                stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                    </span>
+                    <span class="upload-title" id="upload-title">Drop your resume here</span>
+                    <span class="upload-subtitle" id="upload-subtitle">or <span>browse files</span> from your
+                        device</span>
+                    <span class="file-pill" id="file-pill" hidden></span>
+                </label>
+
+                <div class="field-group">
+                    <label for="job-title">Target job title <span class="optional">OPTIONAL</span></label>
+                    <input id="job-title" type="text" maxlength="100" placeholder="e.g. Junior Full Stack Developer">
+                </div>
+
+                <div class="field-group">
+                    <div class="label-row">
+                        <label for="job-description">Job description</label>
+                        <span class="character-count" id="character-count">0 / 30,000</span>
+                    </div>
+                    <textarea id="job-description" rows="9" maxlength="30000"
+                        placeholder="Paste the job description here. Include responsibilities, required skills, qualifications, and experience..."></textarea>
+                </div>
+
+                <button class="primary-button" id="analyze-button" type="button">
+                    <span>Review my match</span>
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                </button>
+
+                <p class="privacy-note">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M12 3 5 6v5c0 4.4 2.8 8.1 7 10 4.2-1.9 7-5.6 7-10V6l-7-3Z" stroke="currentColor"
+                            stroke-width="1.5" stroke-linejoin="round" />
+                        <path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                    Your resume is processed in memory for this request and is not saved by this app.
+                </p>
+            </div>
+
+            <aside class="side-panel">
+                <span class="side-kicker">A CLEARER PICTURE</span>
+                <div class="side-feature">
+                    <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none">
+                            <path d="M4 19V5m0 14h16M8 15l3-4 3 2 5-7" stroke="currentColor" stroke-width="1.6"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                        </svg></span>
+                    <div>
+                        <h3>Match estimate</h3>
+                        <p>A keyword coverage estimate. No third-party ATS score is claimed or guaranteed.</p>
+                    </div>
+                </div>
+                <div class="side-feature">
+                    <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none">
+                            <path d="M5 5h14M5 10h14M5 15h8M5 20h6" stroke="currentColor" stroke-width="1.6"
+                                stroke-linecap="round" />
+                            <path d="m16 17 2 2 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg></span>
+                    <div>
+                        <h3>Keyword gaps</h3>
+                        <p>See matching skills and terms missing from your current resume.</p>
+                    </div>
+                </div>
+                <div class="side-feature">
+                    <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none">
+                            <path d="M7 3h7l5 5v13H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z" stroke="currentColor"
+                                stroke-width="1.6" stroke-linejoin="round" />
+                            <path d="M14 3v5h5M9 13h7M9 17h7" stroke="currentColor" stroke-width="1.6"
+                                stroke-linecap="round" />
+                        </svg></span>
+                    <div>
+                        <h3>Suggested CV edits</h3>
+                        <p>Get copy-ready summary, skills, experience and project text to add to your own CV.</p>
+                    </div>
+                </div>
+                <div class="side-divider"></div>
+                <div class="side-tip">
+                    <span class="tip-label">A QUICK REMINDER</span>
+                    <p>Only include a keyword when your resume supports it. No tool can honestly guarantee a 100% score
+                        across every ATS.</p>
+                </div>
+            </aside>
         </section>
 
-        <section class="suggestion-section">
-          <div class="suggestion-section-heading">
-            <div><span class="suggestion-number">04</span><h4>Projects to prioritise</h4></div>
-            <button class="text-button copy-suggestion" data-copy-target="projects-draft" type="button">Copy text</button>
-          </div>
-          <textarea id="projects-draft" rows="4" aria-label="Relevant project bullets extracted from the resume"></textarea>
-          <p class="suggestion-hint">Bring forward the projects that best demonstrate the technologies and responsibilities mentioned in the job description.</p>
+        <section class="results" id="results" hidden aria-live="polite">
+            <div class="results-header">
+                <div>
+                    <span class="step-label">YOUR ANALYSIS</span>
+                    <h2>Here’s how your resume lines up.</h2>
+                </div>
+                <button class="text-button" id="start-over" type="button">Start over</button>
+            </div>
+
+            <div class="score-card">
+                <div class="score-ring" id="score-ring">
+                    <div class="score-inner">
+                        <strong id="score-value">—</strong>
+                        <span>match</span>
+                    </div>
+                </div>
+                <div class="score-copy">
+                    <span class="side-kicker">KEYWORD ALIGNMENT</span>
+                    <h3 id="score-heading">Analysis complete</h3>
+                    <p id="score-description"></p>
+                    <span class="score-caveat">Keyword coverage is a guide, not an ATS vendor score or a hiring
+                        guarantee.</span>
+                </div>
+            </div>
+
+            <article class="result-card audit-card">
+                <div class="card-heading">
+                    <h3>Resume readability checks</h3>
+                    <span class="subtle-label">DOCUMENT QUALITY</span>
+                </div>
+                <p class="card-description">Checks whether your resume is extractable and clearly structured. These are
+                    practical parsing checks, not a score from an employer's ATS.</p>
+                <ul class="audit-list" id="audit-list"></ul>
+            </article>
+
+            <div class="result-grid">
+                <article class="result-card">
+                    <div class="card-heading">
+                        <h3>Skills in your resume</h3><span class="count-badge positive"
+                            id="resume-skill-count">0</span>
+                    </div>
+                    <p class="card-description">Recognised technologies and competencies extracted from your CV,
+                        regardless of the job description.</p>
+                    <div class="tag-list" id="resume-skill-list"></div>
+                </article>
+                <article class="result-card">
+                    <div class="card-heading">
+                        <h3>Matched job terms</h3><span class="count-badge positive" id="matched-count">0</span>
+                    </div>
+                    <p class="card-description">Recognised terms that appear in both the job title or description and
+                        your resume.</p>
+                    <div class="tag-list" id="matched-list"></div>
+                </article>
+                <article class="result-card">
+                    <div class="card-heading">
+                        <h3>Gaps to review</h3><span class="count-badge caution" id="missing-count">0</span>
+                    </div>
+                    <p class="card-description">Recognised job terms not located in your CV. These are suggestions to
+                        review, not proof that you lack the skill.</p>
+                    <div class="tag-list" id="missing-list"></div>
+                </article>
+            </div>
+
+            <article class="result-card full-card">
+                <div class="card-heading">
+                    <h3>Evidence extracted from your resume</h3><span class="subtle-label">SOURCE TEXT</span>
+                </div>
+                <p class="card-description">Existing achievement and experience bullets selected from your CV. They
+                    remain useful even when the job description uses different wording.</p>
+                <ul class="evidence-list" id="evidence-list"></ul>
+            </article>
+
+            <article class="draft-card suggestions-card">
+                <div class="draft-heading">
+                    <div>
+                        <span class="step-label">YOUR MANUAL CV UPDATE</span>
+                        <h3>Suggested changes for this role</h3>
+                        <p class="suggestions-intro">Copy the text you want to use and add it to the matching section of
+                            your existing CV. These suggestions use information found in your uploaded resume.</p>
+                    </div>
+                </div>
+
+                <section class="suggestion-section">
+                    <div class="suggestion-section-heading">
+                        <div><span class="suggestion-number">01</span>
+                            <h4>Professional summary</h4>
+                        </div>
+                        <button class="text-button copy-suggestion" data-copy-target="summary-draft" type="button">Copy
+                            text</button>
+                    </div>
+                    <textarea id="summary-draft" rows="4"
+                        aria-label="Editable suggested professional summary"></textarea>
+                    <p class="suggestion-hint">Place this near the top of your CV. Check that every statement accurately
+                        describes you.</p>
+                </section>
+
+                <section class="suggestion-section">
+                    <div class="suggestion-section-heading">
+                        <div><span class="suggestion-number">02</span>
+                            <h4>Skills to highlight</h4>
+                        </div>
+                        <button class="text-button copy-suggestion" data-copy-target="skills-draft" type="button">Copy
+                            text</button>
+                    </div>
+                    <textarea id="skills-draft" rows="3"
+                        aria-label="Skills already documented in the resume"></textarea>
+                    <p class="suggestion-hint">These are skills already detected in your resume. Keep only those that
+                        are relevant to this vacancy and that you can confidently discuss.</p>
+                </section>
+
+                <section class="suggestion-section">
+                    <div class="suggestion-section-heading">
+                        <div><span class="suggestion-number">03</span>
+                            <h4>Experience bullets to prioritise</h4>
+                        </div>
+                        <button class="text-button copy-suggestion" data-copy-target="experience-draft"
+                            type="button">Copy text</button>
+                    </div>
+                    <textarea id="experience-draft" rows="5"
+                        aria-label="Relevant experience bullets extracted from the resume"></textarea>
+                    <p class="suggestion-hint">These are based on existing experience statements. Move the most relevant
+                        ones higher in your work-experience section; don't change the facts or metrics.</p>
+                </section>
+
+                <section class="suggestion-section">
+                    <div class="suggestion-section-heading">
+                        <div><span class="suggestion-number">04</span>
+                            <h4>Projects to prioritise</h4>
+                        </div>
+                        <button class="text-button copy-suggestion" data-copy-target="projects-draft" type="button">Copy
+                            text</button>
+                    </div>
+                    <textarea id="projects-draft" rows="4"
+                        aria-label="Relevant project bullets extracted from the resume"></textarea>
+                    <p class="suggestion-hint">Bring forward the projects that best demonstrate the technologies and
+                        responsibilities mentioned in the job description.</p>
+                </section>
+
+                <section class="verify-section">
+                    <div class="suggestion-section-heading">
+                        <div><span class="suggestion-number">05</span>
+                            <h4>Requirements to verify before adding</h4>
+                        </div>
+                    </div>
+                    <p class="suggestion-hint">These job-description terms were not found in your resume. Add them only
+                        if you genuinely have the skill or experience, and include a real example where possible.</p>
+                    <div class="tag-list" id="verify-terms"></div>
+                </section>
+            </article>
+
+            <div class="method-note" id="method-note"></div>
         </section>
 
-        <section class="verify-section">
-          <div class="suggestion-section-heading">
-            <div><span class="suggestion-number">05</span><h4>Requirements to verify before adding</h4></div>
-          </div>
-          <p class="suggestion-hint">These job-description terms were not found in your resume. Add them only if you genuinely have the skill or experience, and include a real example where possible.</p>
-          <div class="tag-list" id="verify-terms"></div>
-        </section>
-      </article>
+        <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </main>
 
-      <div class="method-note" id="method-note"></div>
-    </section>
-
-    <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  </main>
-
-  <footer class="footer">
-    <span>resume<span class="brand-light">match</span></span>
-    <span>Built to make every application more intentional.</span>
-  </footer>
+    <footer class="footer">
+        <span>resume<span class="brand-light">match</span></span>
+        <span>Built to make every application more intentional.</span>
+    </footer>
 </body>
+
 </html>
