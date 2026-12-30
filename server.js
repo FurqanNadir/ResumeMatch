@@ -13,16 +13,25 @@ app.set("trust proxy", 1);
 const port = Number(process.env.PORT || 10000);
 const maxUploadMb = Math.max(1, Number(process.env.MAX_UPLOAD_MB || 8));
 
+// Origins are case-insensitive and should not differ because of a trailing slash.
+function normalizeOrigin(value) {
+  try {
+    return new URL(value.trim()).origin.toLowerCase();
+  } catch {
+    return value.trim().replace(/\/$/, "").toLowerCase();
+  }
+}
+
 const allowedOrigins = (process.env.FRONTEND_ORIGINS ||
-  "https://FurqanNadir.github.io,http://localhost:5500,http://127.0.0.1:5500")
+  "https://furqannadir.github.io,http://localhost:5500,http://127.0.0.1:5500")
   .split(",")
-  .map((origin) => origin.trim())
+  .map(normalizeOrigin)
   .filter(Boolean);
 
 app.use(helmet());
 app.use(cors({
   origin(origin, callback) {
-    if (!origin || allowedOrigins.includes(origin)) {
+    if (!origin || allowedOrigins.includes(normalizeOrigin(origin))) {
       callback(null, true);
       return;
     }
